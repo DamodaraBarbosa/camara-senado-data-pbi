@@ -1,60 +1,65 @@
 # camara-senado-data-pbi
 
-Relatórios Power BI sobre os dados da Câmara e do Senado, versionados no formato de projeto (`.pbip`).
-Os dados vêm das tabelas marts geradas no Athena pelo repositório `camara-senado-data-transformation`.
+Power BI reports on data from the Brazilian Chamber of Deputies and Senate, versioned in the
+Power BI Project format (`.pbip`). The data comes from the marts tables built on Athena by the
+`camara-senado-data-transformation` repository.
 
-## Requisitos
+## Requirements
 
-- Windows com uma versão recente do Power BI Desktop (o Desktop não roda em Linux nem no WSL)
-- Driver ODBC do Amazon Athena e um DSN configurado
-- Acesso de leitura aos databases de marts no Athena
-- Git para Windows
+- Windows with a recent version of Power BI Desktop (Desktop does not run on Linux or WSL)
+- Amazon Athena ODBC driver and a configured DSN
+- Read access to the marts databases on Athena
+- Git for Windows
 
-## Clonar
+## Clone
 
-Clone no sistema de arquivos do Windows, em um caminho curto, fora de OneDrive e SharePoint.
-O Windows limita caminhos a 260 caracteres por padrão, e o PBIP cria pastas profundas.
+Clone into the Windows file system, in a short path, outside OneDrive and SharePoint.
+Windows limits paths to 260 characters by default, and PBIP creates deep folders.
 
 ```powershell
 git clone git@github.com:DamodaraBarbosa/camara-senado-data-pbi.git C:\dev\camara-pbi
 ```
 
-## Estrutura
+## Structure
 
 ```
-src/<assunto>/
-├── <assunto>.pbip
-├── <assunto>.SemanticModel/   subject semantic model, in TMDL (definition/)
-└── <assunto>.Report/          report, in PBIR (definition/)
+src/<subject>/
+├── <subject>.pbip
+├── <subject>.SemanticModel/   subject semantic model, in TMDL (definition/)
+└── <subject>.Report/          report, in PBIR (definition/)
 docs/       documentation
 scripts/    automation
 .github/    CI/CD workflows
 ```
 
-Há um modelo semântico por assunto (`votacoes`, `despesas`, `deputados`, ...), com os mesmos nomes
-de assunto do dbt. Cada relatório aponta para o modelo do seu assunto por caminho relativo.
+There is one semantic model per subject (`votacoes`, `despesas`, `deputados`, ...), using the same
+subject names as dbt. Each report points to the model of its subject by relative path.
 
-## Dados
+## Data
 
-| Ambiente | Database no Athena |
+| Environment | Athena database |
 |---|---|
 | dev | `dataplatform-camara-dev-db-marts` |
 | prod | `dataplatform-camara-prod-db-marts` |
 
-DSN e database entram no modelo como parâmetros do Power Query, nunca fixos nas consultas.
+The DSN and the database go into the model as Power Query parameters, never hardcoded in queries.
 
-## Fluxo de trabalho
+## Workflow
 
-1. Crie uma branch a partir de `develop`: `feature/<nome>`.
-2. Abra o `.pbip` no Desktop, altere e salve.
-3. Revise o `git diff` antes do commit: deve conter só o que você mudou.
-4. Abra um PR para `develop`. A release para `main` é outro PR.
+1. Create a branch from `develop`: `feature/<name>`.
+2. Open the `.pbip` in Desktop, make your changes and save.
+3. Review `git diff` before committing: it should contain only what you changed.
+4. Open a PR to `develop`. The release to `main` is a separate PR.
 
-Publicação e atualização dos dados são manuais por ora.
+Publishing and data refresh are manual for now.
 
-## Cuidados
+## Watch out
 
-- `.pbi/cache.abf` guarda os dados do modelo e não vai para o Git.
-- Para editar arquivos fora do Desktop: salve e feche o Desktop antes, e grave em UTF-8 sem BOM.
-- Evite duas branches alterando a mesma página ou a mesma tabela ao mesmo tempo.
-- Rótulos de confidencialidade (sensitivity labels) não são suportados em projetos PBIP.
+- `.pbi/cache.abf` holds the model data and must not go into Git.
+- To edit files outside Desktop: save and close Desktop first, and save as UTF-8 without BOM.
+- Avoid having two branches change the same page or the same table at the same time.
+- Sensitivity labels are not supported in PBIP projects.
+
+## Language
+
+Code comments and documentation are written in English.
