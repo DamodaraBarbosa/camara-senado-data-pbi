@@ -1,0 +1,18 @@
+# Power BI: local cache holding the model data, and per-user settings.
+# Desktop only creates these rules when there is no .gitignore, so they live here.
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
+
+# Power BI binaries: the PBIP project is what gets versioned
+*.pbix
+*.pbit
+
+# Environment and secrets
+.env
+.venv/
+
+# IDE and OS
+.vscode/
+.idea/
+Thumbs.db
+.DS_Store
