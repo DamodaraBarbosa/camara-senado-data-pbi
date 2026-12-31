@@ -1,0 +1,98 @@
+table dim_calendario
+	lineageTag: ea773c0f-f626-4451-b437-c73d54040beb
+
+	column sk_data
+		dataType: string
+		lineageTag: e456981f-f187-455f-8035-f04c9e2d2074
+		summarizeBy: none
+		sourceColumn: sk_data
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 9a56d24f-035b-4727-809a-f39bd474d5b7
+		summarizeBy: none
+		sourceColumn: data
+
+		variation Variação
+			isDefault
+			relationship: b936f466-26e2-4aff-bcf2-d25904c4c183
+			defaultHierarchy: LocalDateTable_f6d1680c-cb71-41ea-a552-b467909df19e.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 07422ba8-0cae-4e91-bb6c-b93b2139f383
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: 2e8c4d5f-fdf5-41f8-8f09-480b20dd708d
+		summarizeBy: sum
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_mes
+		dataType: string
+		lineageTag: aac34d52-8969-4255-9178-5966b9aab720
+		summarizeBy: none
+		sourceColumn: nome_mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column dia_semana
+		dataType: string
+		lineageTag: 46e1a72e-7d35-4777-8120-09e4d75ae8fb
+		summarizeBy: none
+		sourceColumn: dia_semana
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano_eleitoral
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 0612739c-02c5-4fa1-97e9-a340a53cfbd9
+		summarizeBy: none
+		sourceColumn: ano_eleitoral
+
+		annotation SummarizationSetBy = Automatic
+
+	column periodo_comparavel
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 4a7dd161-4de8-4b09-bb89-f756e1ceb088
+		summarizeBy: none
+		sourceColumn: periodo_comparavel
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: e2e28edf-eb66-4059-92ee-256deab6be49
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_calendario = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_calendario", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

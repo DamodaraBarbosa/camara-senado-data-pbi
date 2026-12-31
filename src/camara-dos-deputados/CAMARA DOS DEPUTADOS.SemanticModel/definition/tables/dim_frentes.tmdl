@@ -1,0 +1,64 @@
+table dim_frentes
+	lineageTag: 6053d696-67c2-425f-909e-bd4fe831577d
+
+	column sk_frente
+		dataType: string
+		lineageTag: 3eba82d8-4bd2-476a-9021-9de310b4da88
+		summarizeBy: none
+		sourceColumn: sk_frente
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_frente
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d6a151b-b770-427c-a0a2-61928f0e0cf2
+		summarizeBy: none
+		sourceColumn: id_frente
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo
+		dataType: string
+		lineageTag: de57a467-17f0-4c8d-ace2-21d3d9cbd6f7
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tema
+		dataType: string
+		lineageTag: 0a19f6ee-2463-409c-a5b0-8886e06903d0
+		summarizeBy: none
+		sourceColumn: tema
+
+		annotation SummarizationSetBy = Automatic
+
+	column mista
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 05193192-5448-4d33-b6cc-bc50970c3530
+		summarizeBy: none
+		sourceColumn: mista
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 7dca8217-14e0-45d5-96e9-f8fd60e4c7e2
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_frentes = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_frentes", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

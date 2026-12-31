@@ -1,0 +1,104 @@
+table dim_partidos
+	lineageTag: 765061cb-c8f4-407d-b6e5-96c3a162db37
+
+	column sk_partido
+		dataType: string
+		lineageTag: 23632510-969b-4022-b29f-c0ca57e2999a
+		summarizeBy: none
+		sourceColumn: sk_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_partido
+		dataType: int64
+		formatString: 0
+		lineageTag: 3ae75a3c-80a0-45b6-b6c0-0bb9dfbb65e1
+		summarizeBy: sum
+		sourceColumn: id_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla
+		dataType: string
+		lineageTag: 9bc220d7-bba5-4dab-b8c0-cc1914ce49b5
+		summarizeBy: none
+		sourceColumn: sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 4af0d590-ce32-408f-9a35-66f073479446
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_legislatura_status
+		dataType: int64
+		formatString: 0
+		lineageTag: 10b89f8b-bae9-427b-b083-54ee22b07368
+		summarizeBy: sum
+		sourceColumn: id_legislatura_status
+
+		annotation SummarizationSetBy = Automatic
+
+	column status_situacao
+		dataType: string
+		lineageTag: 0b1fe989-8588-46f4-9e5b-fa06073a352d
+		summarizeBy: none
+		sourceColumn: status_situacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column lider_nome
+		dataType: string
+		lineageTag: bf6406ca-8faa-41df-8413-683bb9b6f4ac
+		summarizeBy: none
+		sourceColumn: lider_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column lider_url_foto
+		dataType: string
+		lineageTag: c6ea8926-432d-4516-858a-83f4634d992c
+		summarizeBy: none
+		sourceColumn: lider_url_foto
+
+		annotation SummarizationSetBy = Automatic
+
+	column url_logo
+		dataType: string
+		lineageTag: 82ab5f68-1b18-4d1c-8b20-bcedc8f0ba1c
+		summarizeBy: none
+		sourceColumn: url_logo
+
+		annotation SummarizationSetBy = Automatic
+
+	column federacao
+		dataType: string
+		lineageTag: b4694411-5192-4e46-890c-4defd1b9531b
+		summarizeBy: none
+		sourceColumn: federacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 41e5dcc1-fd6e-4f13-9051-7b1a9d5d92c4
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_partidos = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_partidos", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

@@ -1,0 +1,255 @@
+relationship b936f466-26e2-4aff-bcf2-d25904c4c183
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_calendario.data
+	toColumn: LocalDateTable_f6d1680c-cb71-41ea-a552-b467909df19e.Date
+
+relationship 2ce06621-93fb-4c6b-8516-1fbea2da8b23
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_legislaturas.data_inicio
+	toColumn: LocalDateTable_f925c000-0f32-474d-9da8-6d4cba6b155b.Date
+
+relationship d7f1f7fb-da31-41cc-ae7a-54bf10b957ae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: dim_legislaturas.data_fim
+	toColumn: LocalDateTable_474c7852-50e0-470f-a167-f9b291e6153d.Date
+
+relationship 59413661-f96a-4a8f-aeeb-82d2137f26a3
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_cargos_legislatura.data_inicio
+	toColumn: LocalDateTable_1fb989c4-993e-4b9e-80c5-07d523ddbd59.Date
+
+relationship 29184047-3bf5-4c84-9482-077a809a0940
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_cargos_legislatura.data_fim
+	toColumn: LocalDateTable_19ae4241-7177-43f3-90d7-ec81d9f0929b.Date
+
+relationship 80fdd216-7758-4592-92c7-e4571b9b3add
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_despesas.data_documento
+	toColumn: LocalDateTable_478939dd-3b10-49dd-b484-e9ee89f21aff.Date
+
+relationship 8161cfaf-656d-43e7-b77d-e0ff0b707d5d
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_eventos.data
+	toColumn: LocalDateTable_a915b111-b94e-436c-b127-1a03506be19d.Date
+
+relationship f61eaa6c-7b29-4155-a851-95025b81e722
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_membros_grupos.data_inicio
+	toColumn: LocalDateTable_255cde83-e257-4bfc-bb10-23cebfb378f4.Date
+
+relationship bb138cf4-e227-45ab-8e1f-d9a6d87139f6
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_membros_grupos.data_fim
+	toColumn: LocalDateTable_1ddd7da5-0fcd-4c3f-ac2b-24f8ee348359.Date
+
+relationship 1543a11b-2832-4583-8b6c-07ac4d5348c0
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_membros_orgaos.data_inicio
+	toColumn: LocalDateTable_1c8409c0-4708-4ecb-ab7f-f06073016f4c.Date
+
+relationship b09b3ee2-7bf2-409d-8435-2640e31e6865
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_membros_orgaos.data_fim
+	toColumn: LocalDateTable_94c0e552-6699-4eb8-8d2d-7462316ac427.Date
+
+relationship 61222f4b-686b-4eeb-8666-288c96e3ec38
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_proposicoes.data_apresentacao
+	toColumn: LocalDateTable_271d9fb5-d5ca-41e2-87e4-ac1f962b909b.Date
+
+relationship 64380ca1-a22a-4748-8c70-a3597ec49922
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_votacoes.data
+	toColumn: LocalDateTable_5dd61505-d6ad-471c-b44e-ac14bfab0334.Date
+
+relationship f2e8a8c3-273e-4980-80e1-571340157aae
+	joinOnDateBehavior: datePartOnly
+	fromColumn: fact_votos.data
+	toColumn: LocalDateTable_d8234239-5042-428e-9a46-a5ffda115386.Date
+
+relationship AutoDetected_a5eb42d1-9b30-4f96-b174-65ddbf6b3832
+	fromColumn: bridge_deputados_profissoes.sk_deputado
+	toColumn: dim_deputados.sk_deputado
+
+relationship AutoDetected_fb92ba18-3329-4d94-8998-0831918d181e
+	fromColumn: fact_cargos_legislatura.sk_deputado
+	toColumn: dim_deputados.sk_deputado
+
+relationship AutoDetected_18fe216f-9e2e-4b0a-aba9-64905d12ee99
+	fromColumn: fact_despesas.sk_deputado
+	toColumn: dim_deputados.sk_deputado
+
+relationship AutoDetected_27369dc6-6146-429d-b099-7a75847118bf
+	fromColumn: fact_membros_frentes.sk_deputado
+	toColumn: dim_deputados.sk_deputado
+
+relationship AutoDetected_597d231e-13df-4858-bc98-7f4e3d939355
+	fromColumn: fact_membros_grupos.sk_deputado
+	toColumn: dim_deputados.sk_deputado
+
+relationship AutoDetected_8d8e7ad3-c90e-48d0-836d-e303d1cf1b34
+	fromColumn: fact_membros_orgaos.sk_deputado
+	toColumn: dim_deputados.sk_deputado
+
+relationship AutoDetected_dd4a4033-c9d2-4566-a110-276c9324d22d
+	fromColumn: fact_votos.sk_deputado
+	toColumn: dim_deputados.sk_deputado
+
+relationship AutoDetected_41922a9d-636f-4262-8b6a-4b5297d47664
+	fromColumn: bridge_deputados_profissoes.sk_profissao
+	toColumn: dim_profissoes.sk_profissao
+
+relationship AutoDetected_380757d4-c4c1-4d31-bb4d-df9a017d53ac
+	fromColumn: fact_despesas.sk_data
+	toColumn: dim_calendario.sk_data
+
+relationship AutoDetected_78f5b82b-05e0-4a40-b61f-f8063fb4d0cb
+	fromColumn: fact_eventos.sk_data
+	toColumn: dim_calendario.sk_data
+
+relationship AutoDetected_071b57cd-e4f4-465e-aee9-a45665339b06
+	fromColumn: fact_proposicoes.sk_data
+	toColumn: dim_calendario.sk_data
+
+relationship AutoDetected_7f4b4a12-2b17-4507-8a0b-ce3a0932f455
+	fromColumn: fact_votacoes.sk_data
+	toColumn: dim_calendario.sk_data
+
+relationship AutoDetected_9756e62b-b71a-42b0-93b1-02cd1491f6bc
+	fromColumn: fact_votos.sk_data
+	toColumn: dim_calendario.sk_data
+
+relationship AutoDetected_a5a0eeb9-fcce-4a8b-ad84-f691aa95a19f
+	fromColumn: fact_cargos_legislatura.sk_cargo
+	toColumn: dim_cargos.sk_cargo
+
+relationship AutoDetected_3c84d63d-ef1c-4214-bdf2-e9761a732f05
+	fromColumn: fact_membros_frentes.sk_cargo
+	toColumn: dim_cargos.sk_cargo
+
+relationship AutoDetected_af9ab5a3-aee8-44bb-ab8f-40a211dcf4fd
+	fromColumn: fact_membros_grupos.sk_cargo
+	toColumn: dim_cargos.sk_cargo
+
+relationship AutoDetected_b01fa593-09d7-4438-b908-85a1e2fc179a
+	fromColumn: fact_membros_orgaos.sk_cargo
+	toColumn: dim_cargos.sk_cargo
+
+relationship AutoDetected_db8fc2e3-0f1c-4b99-9821-5ab2d39cacac
+	fromColumn: fact_membros_frentes.sk_frente
+	toColumn: dim_frentes.sk_frente
+
+relationship AutoDetected_b55fa3fb-7dc6-4ea1-b717-2163fea93128
+	fromColumn: fact_membros_grupos.sk_grupo
+	toColumn: dim_grupos.sk_grupo
+
+relationship AutoDetected_1301311c-df8e-4ae3-bd54-7ad59a207220
+	fromColumn: fact_eventos.sk_horario
+	toColumn: dim_horarios.sk_horario
+
+relationship AutoDetected_393bf7cb-16e4-4028-b6bb-758d52b41390
+	fromColumn: fact_cargos_legislatura.sk_legislatura
+	toColumn: dim_legislaturas.sk_legislatura
+
+relationship AutoDetected_b14bf622-701c-469b-b7e8-6cd33399f399
+	fromColumn: fact_despesas.sk_legislatura
+	toColumn: dim_legislaturas.sk_legislatura
+
+relationship AutoDetected_4c31029a-4a47-485b-89ac-99f82e13d4f2
+	fromColumn: fact_eventos.sk_legislatura
+	toColumn: dim_legislaturas.sk_legislatura
+
+relationship AutoDetected_9334c686-ff25-4d20-b6b5-65e856a9a7e4
+	fromColumn: fact_membros_frentes.sk_legislatura
+	toColumn: dim_legislaturas.sk_legislatura
+
+relationship AutoDetected_dd4278ce-dfe4-4cac-b0f8-88bb007edca1
+	fromColumn: fact_membros_grupos.sk_legislatura
+	toColumn: dim_legislaturas.sk_legislatura
+
+relationship AutoDetected_668c6da5-ffbb-4afd-baca-d4b90b1ac119
+	fromColumn: fact_proposicoes.sk_legislatura
+	toColumn: dim_legislaturas.sk_legislatura
+
+relationship AutoDetected_063ecaff-243f-4959-bf4a-a8fc9af2bf45
+	fromColumn: fact_votacoes.sk_legislatura
+	toColumn: dim_legislaturas.sk_legislatura
+
+relationship AutoDetected_39d72f3b-dd4a-4af7-97ea-18511038f258
+	fromColumn: fact_eventos.sk_orgao
+	toColumn: dim_orgaos.sk_orgao
+
+relationship AutoDetected_a5db68e8-46d5-4f83-92b2-1958de61564d
+	fromColumn: fact_membros_orgaos.sk_orgao
+	toColumn: dim_orgaos.sk_orgao
+
+relationship AutoDetected_f6f95065-3d3f-4d05-897a-880b42fdab23
+	fromColumn: fact_proposicoes.sk_orgao
+	toColumn: dim_orgaos.sk_orgao
+
+relationship AutoDetected_9215c059-abb5-4f7e-800d-5c369c24e3a2
+	fromColumn: fact_votacoes.sk_orgao
+	toColumn: dim_orgaos.sk_orgao
+
+relationship AutoDetected_f3ec2eed-56e0-4163-9b12-c7c1d46994a0
+	fromColumn: fact_cargos_legislatura.sk_partido
+	toColumn: dim_partidos.sk_partido
+
+relationship AutoDetected_cb3f980f-4baa-4ed1-8516-1249b9b52e7a
+	fromColumn: fact_despesas.sk_partido
+	toColumn: dim_partidos.sk_partido
+
+relationship AutoDetected_21ce7d99-5f58-46a0-9b27-6e5bbf5e4b58
+	fromColumn: fact_membros_frentes.sk_partido
+	toColumn: dim_partidos.sk_partido
+
+relationship AutoDetected_ed481fa6-9bda-4d6c-a9b5-013145a584f4
+	fromColumn: fact_membros_grupos.sk_partido
+	toColumn: dim_partidos.sk_partido
+
+relationship AutoDetected_f0d3c497-e6f9-456f-838d-6208e7821fd5
+	fromColumn: fact_membros_orgaos.sk_partido
+	toColumn: dim_partidos.sk_partido
+
+relationship AutoDetected_868ceb07-49e2-49f1-90a3-b3016703f73b
+	fromColumn: fact_votos.sk_partido
+	toColumn: dim_partidos.sk_partido
+
+relationship AutoDetected_fbc54cc4-d282-4d45-a6bf-c743733bd74c
+	crossFilteringBehavior: bothDirections
+	fromCardinality: one
+	fromColumn: fact_proposicoes.sk_proposicao
+	toColumn: dim_proposicoes.sk_proposicao
+
+relationship AutoDetected_c29a6db8-04ed-4f69-a7a7-d0efeef58de8
+	isActive: false
+	fromColumn: fact_votacoes.sk_proposicao
+	toColumn: dim_proposicoes.sk_proposicao
+
+relationship AutoDetected_572a40f1-38c5-4bb4-8892-c9c9b580fae8
+	isActive: false
+	fromColumn: fact_votacoes.id_proposicao
+	toColumn: fact_proposicoes.id_proposicao
+
+relationship AutoDetected_226963d1-d24c-480d-81cf-debceab5aa52
+	fromColumn: fact_despesas.sk_tipo_despesa
+	toColumn: dim_tipos_despesa.sk_tipo_despesa
+
+relationship AutoDetected_67ef051a-6cfa-4d9d-8e2a-16574d17186e
+	fromColumn: fact_eventos.sk_tipo_evento
+	toColumn: dim_tipos_evento.sk_tipo_evento
+
+relationship AutoDetected_d034655c-a26a-4264-a54e-02b4cacc0eaf
+	fromColumn: fact_despesas.sk_uf
+	toColumn: dim_ufs.sk_uf
+
+relationship AutoDetected_e5a09cc2-d435-4c14-ad06-d69746206583
+	fromColumn: fact_votos.sk_uf
+	toColumn: dim_ufs.sk_uf
+
+relationship AutoDetected_efd2dfd9-e041-428c-8265-a747a7f93c89
+	isActive: false
+	fromColumn: fact_votos.sk_votacao
+	toColumn: fact_votacoes.sk_votacao
+

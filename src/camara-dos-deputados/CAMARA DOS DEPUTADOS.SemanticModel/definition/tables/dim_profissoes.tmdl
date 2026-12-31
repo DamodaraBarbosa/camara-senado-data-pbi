@@ -1,0 +1,46 @@
+table dim_profissoes
+	lineageTag: 7184d948-d147-408c-926e-9e5185a946df
+
+	column sk_profissao
+		dataType: string
+		lineageTag: 46e23e25-12fc-4f1f-9608-1a84e92e9e31
+		summarizeBy: none
+		sourceColumn: sk_profissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo
+		dataType: string
+		lineageTag: e39431dc-d38b-49aa-84da-f1ac824ee666
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 3252021b-78d4-479e-b3f2-e90fffff50d5
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: ba6e1311-0d89-4b2e-9d33-209242d79ac5
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_profissoes = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_profissoes", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

@@ -1,0 +1,115 @@
+table dim_proposicoes
+	lineageTag: 773e7384-c9b8-41ee-942f-f47fdd78e53d
+
+	column sk_proposicao
+		dataType: string
+		lineageTag: e52c7bc8-3ad5-4b47-8249-df8d5d8ed060
+		summarizeBy: none
+		sourceColumn: sk_proposicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_proposicao
+		dataType: int64
+		formatString: 0
+		lineageTag: 1012aff1-d146-4bfa-86b9-faadd23da307
+		summarizeBy: sum
+		sourceColumn: id_proposicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_tipo
+		dataType: string
+		lineageTag: a5f12df6-5655-4dd9-8053-b3658091193e
+		summarizeBy: none
+		sourceColumn: sigla_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao_tipo
+		dataType: string
+		lineageTag: ce1ff2cf-56c7-4af5-b17e-251eb4d88b53
+		summarizeBy: none
+		sourceColumn: descricao_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column numero
+		dataType: int64
+		formatString: 0
+		lineageTag: eb3e32ea-8d53-4fb2-a6ce-673ee8f5e3d1
+		summarizeBy: sum
+		sourceColumn: numero
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: da0cac9f-75ad-42b0-861a-6d42727af621
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column ementa
+		dataType: string
+		lineageTag: 37f730e8-d799-4cb6-abad-bb40a03115bc
+		summarizeBy: none
+		sourceColumn: ementa
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_atual
+		dataType: string
+		lineageTag: e4ae9e9a-e972-469f-b906-16377c762d69
+		summarizeBy: none
+		sourceColumn: situacao_atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column regime_tramitacao
+		dataType: string
+		lineageTag: d2ca5b0c-b596-4e9b-a19d-57de8edc811e
+		summarizeBy: none
+		sourceColumn: regime_tramitacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column virou_lei
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: de33c128-3ceb-406c-b446-9e10b93be872
+		summarizeBy: none
+		sourceColumn: virou_lei
+
+		annotation SummarizationSetBy = Automatic
+
+	column sem_relator
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 1a0b597e-ea8d-45a7-a4b6-47b7ce9cbb37
+		summarizeBy: none
+		sourceColumn: sem_relator
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: cbe6036a-397a-4648-9626-e243717a05a0
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_proposicoes = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_proposicoes", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

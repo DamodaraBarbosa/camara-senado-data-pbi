@@ -1,0 +1,46 @@
+table dim_horarios
+	lineageTag: db586ced-5b05-400a-b49a-1485c2910fdc
+
+	column sk_horario
+		dataType: string
+		lineageTag: 9c55ff54-42b1-4dcd-99d9-b5a94086dd7b
+		summarizeBy: none
+		sourceColumn: sk_horario
+
+		annotation SummarizationSetBy = Automatic
+
+	column hora
+		dataType: string
+		lineageTag: 8edb155a-cca1-460d-83c9-94eca855d65d
+		summarizeBy: none
+		sourceColumn: hora
+
+		annotation SummarizationSetBy = Automatic
+
+	column turno
+		dataType: string
+		lineageTag: b0cee115-40dc-48da-934f-acec4850a5c2
+		summarizeBy: none
+		sourceColumn: turno
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 8a42d159-5f92-487e-8919-56518f4706b8
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_horarios = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_horarios", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

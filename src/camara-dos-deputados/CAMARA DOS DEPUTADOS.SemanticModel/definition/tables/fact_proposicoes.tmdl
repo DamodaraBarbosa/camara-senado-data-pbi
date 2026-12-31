@@ -1,0 +1,106 @@
+table fact_proposicoes
+	lineageTag: 5dd7bfe1-a2af-4bb0-898e-e3376a10ad3b
+
+	column sk_proposicao
+		dataType: string
+		lineageTag: ea6d4060-7584-4b4e-95a7-825043f33d38
+		summarizeBy: none
+		sourceColumn: sk_proposicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_proposicao
+		dataType: int64
+		formatString: 0
+		lineageTag: 9146969e-1c01-4830-94df-e37e32c84f00
+		summarizeBy: sum
+		sourceColumn: id_proposicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_data
+		dataType: string
+		lineageTag: cc04097e-d840-473b-8b98-acf11c287c36
+		summarizeBy: none
+		sourceColumn: sk_data
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_apresentacao
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 6b9a2701-0489-44f9-b75b-15b87c80a091
+		summarizeBy: none
+		sourceColumn: data_apresentacao
+
+		variation Variação
+			isDefault
+			relationship: 61222f4b-686b-4eeb-8666-288c96e3ec38
+			defaultHierarchy: LocalDateTable_271d9fb5-d5ca-41e2-87e4-ac1f962b909b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sk_orgao
+		dataType: string
+		lineageTag: 5a7df462-d7a0-4876-a1ad-e1103b5ada07
+		summarizeBy: none
+		sourceColumn: sk_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_orgao
+		dataType: int64
+		formatString: 0
+		lineageTag: b2a1d426-3eeb-4a0c-a49d-c19d7e754fdf
+		summarizeBy: sum
+		sourceColumn: id_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_legislatura
+		dataType: string
+		lineageTag: aca81244-ca52-4f38-a894-00d71adda40e
+		summarizeBy: none
+		sourceColumn: sk_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_legislatura
+		dataType: int64
+		formatString: 0
+		lineageTag: 2bba2694-174c-47af-83cf-6669223e1215
+		summarizeBy: sum
+		sourceColumn: id_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column qtd
+		dataType: int64
+		formatString: 0
+		lineageTag: 2f89b6c7-4ef0-4421-9e5d-3f6e3c7cf31a
+		summarizeBy: sum
+		sourceColumn: qtd
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: ef8dbfae-40de-4ff6-9220-a586bd290ad4
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_proposicoes = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_proposicoes", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

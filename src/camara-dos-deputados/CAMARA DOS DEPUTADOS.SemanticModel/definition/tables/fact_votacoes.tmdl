@@ -1,0 +1,184 @@
+table fact_votacoes
+	lineageTag: fa5b00ad-85fb-4f11-b1ae-be78cc338e55
+
+	column sk_votacao
+		dataType: string
+		lineageTag: 36476545-643c-43f6-bcb1-ef1ccc73b196
+		summarizeBy: none
+		sourceColumn: sk_votacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_votacao
+		dataType: string
+		lineageTag: dcc8942b-e270-4da8-9efa-15a0adefd763
+		summarizeBy: none
+		sourceColumn: id_votacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_data
+		dataType: string
+		lineageTag: 9f3c214e-638e-4c75-8918-58f95d74a621
+		summarizeBy: none
+		sourceColumn: sk_data
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: b6223065-ff16-4fb7-b5b7-6387e17c8ef7
+		summarizeBy: none
+		sourceColumn: data
+
+		variation Variação
+			isDefault
+			relationship: 64380ca1-a22a-4748-8c70-a3597ec49922
+			defaultHierarchy: LocalDateTable_5dd61505-d6ad-471c-b44e-ac14bfab0334.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sk_orgao
+		dataType: string
+		lineageTag: b0c576bf-b606-42f1-b390-4cb88394277c
+		summarizeBy: none
+		sourceColumn: sk_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_orgao
+		dataType: int64
+		formatString: 0
+		lineageTag: efee0caa-aee7-4b1f-8939-8c52159898ea
+		summarizeBy: sum
+		sourceColumn: id_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_proposicao
+		dataType: string
+		lineageTag: dfe6e214-0488-4053-87bc-408230aa9d66
+		summarizeBy: none
+		sourceColumn: sk_proposicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_proposicao
+		dataType: int64
+		formatString: 0
+		lineageTag: 183d959b-1a10-4e5c-ba23-b041c381c250
+		summarizeBy: sum
+		sourceColumn: id_proposicao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_legislatura
+		dataType: string
+		lineageTag: cd4034af-559d-4a64-8c6f-200ed7098afa
+		summarizeBy: none
+		sourceColumn: sk_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_legislatura
+		dataType: int64
+		formatString: 0
+		lineageTag: 54732482-0506-4a33-8284-2ba0d9079af7
+		summarizeBy: sum
+		sourceColumn: id_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column plenario
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 19f80f6d-e762-4d12-9ccd-ab2e1b95bc06
+		summarizeBy: none
+		sourceColumn: plenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column nominal
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 6cb20e50-5da2-4ac7-9514-535ee2b6c67c
+		summarizeBy: none
+		sourceColumn: nominal
+
+		annotation SummarizationSetBy = Automatic
+
+	column aprovada
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 413919aa-5c2a-43b5-a7c8-eb183d699b24
+		summarizeBy: none
+		sourceColumn: aprovada
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_sim
+		dataType: int64
+		formatString: 0
+		lineageTag: 2ef82e39-0821-4394-8744-30b3e2de8346
+		summarizeBy: sum
+		sourceColumn: votos_sim
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_nao
+		dataType: int64
+		formatString: 0
+		lineageTag: 12877be5-ce5a-48f3-b9d1-d1cbe39b1ba3
+		summarizeBy: sum
+		sourceColumn: votos_nao
+
+		annotation SummarizationSetBy = Automatic
+
+	column votos_outros
+		dataType: int64
+		formatString: 0
+		lineageTag: 9e5dda0b-d119-45bd-9097-a9d94c92fe41
+		summarizeBy: sum
+		sourceColumn: votos_outros
+
+		annotation SummarizationSetBy = Automatic
+
+	column orientacao_governo
+		dataType: string
+		lineageTag: 7a7be528-e0b3-403f-9e3d-1676893cda18
+		summarizeBy: none
+		sourceColumn: orientacao_governo
+
+		annotation SummarizationSetBy = Automatic
+
+	column governo_venceu
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: d713fdbe-2fda-4b03-8796-bc2b345fdebd
+		summarizeBy: none
+		sourceColumn: governo_venceu
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 50db4044-e2cd-400b-906c-b3825c824fb9
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_votacoes = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_votacoes", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

@@ -1,0 +1,71 @@
+table bridge_deputados_profissoes
+	lineageTag: 584c30f2-6ff4-4790-890b-304f9a91d485
+
+	column sk_deputado_profissao
+		dataType: string
+		lineageTag: c1c0c399-d556-4395-aee2-1331f587ef66
+		summarizeBy: none
+		sourceColumn: sk_deputado_profissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_deputado
+		dataType: string
+		lineageTag: b8ad6f02-6238-4cc6-b093-4d44ac1c5340
+		summarizeBy: none
+		sourceColumn: sk_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_deputado
+		dataType: int64
+		formatString: 0
+		lineageTag: e59b6c01-17de-4b7a-be96-4329f8e452fe
+		summarizeBy: sum
+		sourceColumn: id_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_profissao
+		dataType: string
+		lineageTag: c0cf2fda-0d8a-4d19-ba2e-61740b62fb1b
+		summarizeBy: none
+		sourceColumn: sk_profissao
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo
+		dataType: string
+		lineageTag: 15062c91-becb-4ba0-a1ec-1f2ae15627a5
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 08a72762-1834-4da4-8363-e894949e18ae
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 00ec4559-37a9-4a9b-83f4-9c48f77ce007
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition bridge_deputados_profissoes = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "bridge_deputados_profissoes", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

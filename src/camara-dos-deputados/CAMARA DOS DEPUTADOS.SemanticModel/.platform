@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "SemanticModel",
+    "displayName": "CAMARA DOS DEPUTADOS"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "aa7d0d7a-5fa4-4320-bdc6-d34ab89ce221"
+  }
+}

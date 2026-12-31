@@ -1,0 +1,47 @@
+table dim_tipos_evento
+	lineageTag: 52d8536c-730b-4173-9b15-4e3566212ca9
+
+	column sk_tipo_evento
+		dataType: string
+		lineageTag: be792ad9-94bc-402f-a300-53d4ce320f8b
+		summarizeBy: none
+		sourceColumn: sk_tipo_evento
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: 19f5a857-e575-43fa-b329-193df6e5813f
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sessao_plenario
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a7e0cf72-cba5-41e5-b335-8327f7ef5fdc
+		summarizeBy: none
+		sourceColumn: sessao_plenario
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 373bc287-1a5e-4f5e-ab71-627e9e284513
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_tipos_evento = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_tipos_evento", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

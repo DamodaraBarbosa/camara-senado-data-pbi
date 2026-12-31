@@ -1,0 +1,162 @@
+table fact_membros_orgaos
+	lineageTag: 3c141242-7821-4073-bc77-a29894846c0a
+
+	column sk_membro_orgao
+		dataType: string
+		lineageTag: 3ac71fd4-d8be-4c3f-9f65-e8cf268a2133
+		summarizeBy: none
+		sourceColumn: sk_membro_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_deputado
+		dataType: string
+		lineageTag: db6b4757-4da3-43c0-96bf-c9b3a4b49532
+		summarizeBy: none
+		sourceColumn: sk_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_deputado
+		dataType: int64
+		formatString: 0
+		lineageTag: 180e1eee-40df-41ce-9e0d-902a05a54379
+		summarizeBy: sum
+		sourceColumn: id_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_orgao
+		dataType: string
+		lineageTag: 81d52275-2f33-4946-baec-45adfbc92259
+		summarizeBy: none
+		sourceColumn: sk_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_orgao
+		dataType: int64
+		formatString: 0
+		lineageTag: 99e8975f-1f78-4c61-a01f-0eabdb6f5d75
+		summarizeBy: sum
+		sourceColumn: id_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_cargo
+		dataType: string
+		lineageTag: 3a007207-9872-4cfc-9761-2b584242eeb6
+		summarizeBy: none
+		sourceColumn: sk_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo
+		dataType: string
+		lineageTag: af00ce00-744d-41c0-bb62-1aa5915cc3c0
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_partido
+		dataType: string
+		lineageTag: 9e4e027e-d7d8-4135-9724-d9f36fa31f5d
+		summarizeBy: none
+		sourceColumn: sk_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_partido
+		dataType: int64
+		formatString: 0
+		lineageTag: 7cb19470-da3d-4fac-8066-c12696f9060e
+		summarizeBy: sum
+		sourceColumn: id_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_partido
+		dataType: string
+		lineageTag: 63d3f1f9-91ef-498b-94a4-1a27ddef0e7c
+		summarizeBy: none
+		sourceColumn: sigla_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_data_inicio
+		dataType: string
+		lineageTag: cdeeef69-0915-4c31-a367-198159fac96e
+		summarizeBy: none
+		sourceColumn: sk_data_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 4fd18231-76a5-4ac5-8fce-281ad3929d70
+		summarizeBy: none
+		sourceColumn: data_inicio
+
+		variation Variação
+			isDefault
+			relationship: 1543a11b-2832-4583-8b6c-07ac4d5348c0
+			defaultHierarchy: LocalDateTable_1c8409c0-4708-4ecb-ab7f-f06073016f4c.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sk_data_fim
+		dataType: string
+		lineageTag: 3c0b6f1d-d3ba-43e2-bb14-08ba09ce49f8
+		summarizeBy: none
+		sourceColumn: sk_data_fim
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_fim
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 8b80cdeb-bd51-4221-ab99-588863c8e16b
+		summarizeBy: none
+		sourceColumn: data_fim
+
+		variation Variação
+			isDefault
+			relationship: b09b3ee2-7bf2-409d-8435-2640e31e6865
+			defaultHierarchy: LocalDateTable_94c0e552-6699-4eb8-8d2d-7462316ac427.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column vigente
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 43788b55-a241-4972-9c6f-992e299f5221
+		summarizeBy: none
+		sourceColumn: vigente
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 809cf0fd-0f39-4661-9bc5-3f6dbc6f345f
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_membros_orgaos = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_membros_orgaos", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+
