@@ -1,0 +1,4 @@
+# Power BI Desktop writes CRLF. Text files are stored with LF in the repository
+# and, under src/, checked out with CRLF on any system.
+* text=auto
+src/** text=auto eol=crlf
