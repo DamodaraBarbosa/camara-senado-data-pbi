@@ -1,0 +1,130 @@
+table fact_membros_frentes
+	lineageTag: 89078cf6-9938-4865-8183-bf026749f322
+
+	column sk_membro_frente
+		dataType: string
+		lineageTag: fef60155-eaf5-455e-b6cf-204a2dd130d5
+		summarizeBy: none
+		sourceColumn: sk_membro_frente
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_deputado
+		dataType: string
+		lineageTag: d82875af-dc31-4796-a546-808b994dc993
+		summarizeBy: none
+		sourceColumn: sk_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_deputado
+		dataType: int64
+		formatString: 0
+		lineageTag: 6df12b1f-eb52-4956-9077-7154b8ddbbba
+		summarizeBy: sum
+		sourceColumn: id_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_frente
+		dataType: string
+		lineageTag: c7e2afa9-fd61-417b-a414-7f7e0c351fb6
+		summarizeBy: none
+		sourceColumn: sk_frente
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_frente
+		dataType: int64
+		formatString: 0
+		lineageTag: 062748e2-f3f7-499c-9419-97f56bc37a89
+		summarizeBy: sum
+		sourceColumn: id_frente
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_legislatura
+		dataType: string
+		lineageTag: 8c0280cc-35d5-4710-8cfa-5eece5ceec6d
+		summarizeBy: none
+		sourceColumn: sk_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_legislatura
+		dataType: int64
+		formatString: 0
+		lineageTag: f286248e-1320-453a-96a6-0bb922c82dab
+		summarizeBy: sum
+		sourceColumn: id_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_cargo
+		dataType: string
+		lineageTag: ca299f7a-1cfd-47ec-8a74-fa6c953a65bd
+		summarizeBy: none
+		sourceColumn: sk_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo
+		dataType: string
+		lineageTag: 52797539-5df7-4a7a-876f-9d7d39a1c1e9
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_partido
+		dataType: string
+		lineageTag: cba2ab69-3994-4ad1-8355-6e0ba625aaa8
+		summarizeBy: none
+		sourceColumn: sk_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_partido
+		dataType: int64
+		formatString: 0
+		lineageTag: 27890109-a5b6-47bb-89db-c5c382bafe25
+		summarizeBy: sum
+		sourceColumn: id_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_partido
+		dataType: string
+		lineageTag: fa837b4a-0471-4ffc-82c8-9e2f0a56a698
+		summarizeBy: none
+		sourceColumn: sigla_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_sem_id
+		dataType: string
+		lineageTag: 46c12bc7-25c0-4820-9763-42361a8fea51
+		summarizeBy: none
+		sourceColumn: nome_sem_id
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 9b055343-160b-4c71-b8a9-1c4355083ade
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_membros_frentes = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_membros_frentes", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

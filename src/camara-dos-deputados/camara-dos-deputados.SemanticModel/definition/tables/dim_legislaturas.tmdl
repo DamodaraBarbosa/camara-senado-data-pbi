@@ -1,0 +1,71 @@
+table dim_legislaturas
+	lineageTag: 860e4569-f92c-4ebd-981f-92b9ce8327bb
+
+	column sk_legislatura
+		dataType: string
+		lineageTag: 4e24eb2c-855c-45b7-8d92-390fe2397067
+		summarizeBy: none
+		sourceColumn: sk_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_legislatura
+		dataType: int64
+		formatString: 0
+		lineageTag: 34dc98b6-d22e-4a0f-b116-908481eb7eca
+		summarizeBy: sum
+		sourceColumn: id_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 1d6b0244-88f3-465e-a68c-3cd00695a43d
+		summarizeBy: none
+		sourceColumn: data_inicio
+
+		variation Variação
+			isDefault
+			relationship: 2ce06621-93fb-4c6b-8516-1fbea2da8b23
+			defaultHierarchy: LocalDateTable_f925c000-0f32-474d-9da8-6d4cba6b155b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column data_fim
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: f4c9e1f3-911e-4447-8ac7-acd54a219f81
+		summarizeBy: none
+		sourceColumn: data_fim
+
+		variation Variação
+			isDefault
+			relationship: d7f1f7fb-da31-41cc-ae7a-54bf10b957ae
+			defaultHierarchy: LocalDateTable_474c7852-50e0-470f-a167-f9b291e6153d.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 57225fa7-e134-4816-88f7-9c7760154b2e
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_legislaturas = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_legislaturas", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

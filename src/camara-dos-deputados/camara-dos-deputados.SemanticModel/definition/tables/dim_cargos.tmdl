@@ -1,0 +1,55 @@
+table dim_cargos
+	lineageTag: d499f90f-7c9c-4ca9-b6fa-b463a2abdd9d
+
+	column sk_cargo
+		dataType: string
+		lineageTag: 1eee9a29-64ed-492a-ad5f-ccc04375062e
+		summarizeBy: none
+		sourceColumn: sk_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo
+		dataType: string
+		lineageTag: d6a670aa-2792-4b1a-97f7-738525c3a557
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column contexto
+		dataType: string
+		lineageTag: f122a1dd-f0ed-45da-a364-ad9f8d99d4f9
+		summarizeBy: none
+		sourceColumn: contexto
+
+		annotation SummarizationSetBy = Automatic
+
+	column e_presidencia
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 8c6ab94a-0188-4934-bc7d-e7ffb0958624
+		summarizeBy: none
+		sourceColumn: e_presidencia
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 8f8e960f-b903-42a4-bf64-db042ee1b9f1
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_cargos = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_cargos", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

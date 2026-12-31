@@ -1,0 +1,221 @@
+table fact_despesas
+	lineageTag: 69e2262b-40e5-44e4-b697-363c3cedea59
+
+	column sk_despesa
+		dataType: string
+		lineageTag: 0b9424c4-fa52-4fae-bd93-b06b1d04a08d
+		summarizeBy: none
+		sourceColumn: sk_despesa
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_data
+		dataType: string
+		lineageTag: 0b6a138c-8d9e-47e6-93c9-75cc5e95a5fb
+		summarizeBy: none
+		sourceColumn: sk_data
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_documento
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: d84515f0-e293-4fea-9a86-e818a9a10bc5
+		summarizeBy: none
+		sourceColumn: data_documento
+
+		variation Variação
+			isDefault
+			relationship: 80fdd216-7758-4592-92c7-e4571b9b3add
+			defaultHierarchy: LocalDateTable_478939dd-3b10-49dd-b484-e9ee89f21aff.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sk_deputado
+		dataType: string
+		lineageTag: 8a19c4ca-0e42-4798-ae3b-8194f4a8ec5b
+		summarizeBy: none
+		sourceColumn: sk_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_deputado
+		dataType: int64
+		formatString: 0
+		lineageTag: b14a0ea6-c54d-412c-a16e-d09e25193fd1
+		summarizeBy: sum
+		sourceColumn: id_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_partido
+		dataType: string
+		lineageTag: 4a942eb4-89b9-448c-b301-c6dbf6a548f7
+		summarizeBy: none
+		sourceColumn: sk_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_partido
+		dataType: int64
+		formatString: 0
+		lineageTag: 69c18330-a016-4559-8d9f-ec20ec674a56
+		summarizeBy: sum
+		sourceColumn: id_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_partido
+		dataType: string
+		lineageTag: 62d722e9-b85b-49cf-a066-960a629d74da
+		summarizeBy: none
+		sourceColumn: sigla_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_uf
+		dataType: string
+		lineageTag: b16a5890-089f-4fba-8919-8d55c82b9827
+		summarizeBy: none
+		sourceColumn: sk_uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_uf
+		dataType: string
+		lineageTag: d8348e63-b3b7-4dcb-b87f-381df965621a
+		summarizeBy: none
+		sourceColumn: sigla_uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_legislatura
+		dataType: string
+		lineageTag: 7f48be6d-f5d8-45ce-9cf0-b7a4947b4531
+		summarizeBy: none
+		sourceColumn: sk_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_legislatura
+		dataType: int64
+		formatString: 0
+		lineageTag: f62d65ee-430d-4691-bf6f-69aad7f04ba5
+		summarizeBy: sum
+		sourceColumn: id_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_tipo_despesa
+		dataType: string
+		lineageTag: e590aff2-fd88-4b3e-853d-c811e9066b33
+		summarizeBy: none
+		sourceColumn: sk_tipo_despesa
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_sub_cota
+		dataType: int64
+		formatString: 0
+		lineageTag: 1d2d9fb5-63aa-495c-9273-e6f107f359fb
+		summarizeBy: sum
+		sourceColumn: cod_sub_cota
+
+		annotation SummarizationSetBy = Automatic
+
+	column ano
+		dataType: int64
+		formatString: 0
+		lineageTag: 6f6906f9-33a6-489b-b25b-168fb5a8c89f
+		summarizeBy: sum
+		sourceColumn: ano
+
+		annotation SummarizationSetBy = Automatic
+
+	column mes
+		dataType: int64
+		formatString: 0
+		lineageTag: af154cfa-289f-48c2-a4bc-3a9d7ebe93a3
+		summarizeBy: sum
+		sourceColumn: mes
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_documento
+		dataType: int64
+		formatString: 0
+		lineageTag: 4b574002-5ed4-453c-ad8b-527ed5ccb6d1
+		summarizeBy: sum
+		sourceColumn: cod_documento
+
+		annotation SummarizationSetBy = Automatic
+
+	column cnpj_cpf_fornecedor
+		dataType: string
+		lineageTag: 20d7f4bc-d028-4f37-b213-06914bd66e88
+		summarizeBy: none
+		sourceColumn: cnpj_cpf_fornecedor
+
+		annotation SummarizationSetBy = Automatic
+
+	column valor_documento
+		dataType: double
+		lineageTag: 3bb1cdbe-6fd6-4750-89f2-ed3334616704
+		summarizeBy: sum
+		sourceColumn: valor_documento
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_glosa
+		dataType: double
+		lineageTag: 02600aa8-f991-4c5f-8a12-d62111bec426
+		summarizeBy: sum
+		sourceColumn: valor_glosa
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_liquido
+		dataType: double
+		lineageTag: c37e8781-9221-40ff-b96b-fbf388374bdc
+		summarizeBy: sum
+		sourceColumn: valor_liquido
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column valor_liquido_fonte
+		dataType: double
+		lineageTag: 41a3a36b-ec8c-4a07-91d1-82fa463a7d21
+		summarizeBy: sum
+		sourceColumn: valor_liquido_fonte
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation PBI_FormatHint = {"isGeneralNumber":true}
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 85bcafe9-4aba-4ce1-824c-45b996389c69
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_despesas = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_despesas", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

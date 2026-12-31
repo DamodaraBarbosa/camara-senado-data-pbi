@@ -1,0 +1,334 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 484.81060265017982,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 334.30866299055208,
+            "y": 409.36128908126091
+          },
+          "nodeIndex": "bridge_deputados_profissoes",
+          "nodeLineageTag": "584c30f2-6ff4-4790-890b-304f9a91d485",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2111.4749135037637,
+            "y": 441.42328769287849
+          },
+          "nodeIndex": "dim_calendario",
+          "nodeLineageTag": "ea773c0f-f626-4451-b437-c73d54040beb",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 954.71212011728539,
+            "y": 1156.6640231062925
+          },
+          "nodeIndex": "dim_cargos",
+          "nodeLineageTag": "d499f90f-7c9c-4ca9-b6fa-b463a2abdd9d",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 907.19614638359883,
+            "y": 453.79991945086078
+          },
+          "nodeIndex": "dim_deputados",
+          "nodeLineageTag": "7fb350d5-bf0d-4423-95d3-481b1cf08797",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1907.0572754647508,
+            "y": 970.19493436159144
+          },
+          "nodeIndex": "dim_frentes",
+          "nodeLineageTag": "6053d696-67c2-425f-909e-bd4fe831577d",
+          "size": {
+            "height": 224,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2194.4936383937338,
+            "y": 1176.162434508477
+          },
+          "nodeIndex": "dim_grupos",
+          "nodeLineageTag": "3d35ef74-2a26-460b-80c4-f0b5a752b279",
+          "size": {
+            "height": 296,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2996.0582730928336,
+            "y": 1227.9160394782866
+          },
+          "nodeIndex": "dim_horarios",
+          "nodeLineageTag": "db586ced-5b05-400a-b49a-1485c2910fdc",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1824.4801700451176,
+            "y": 717.75588117744689
+          },
+          "nodeIndex": "dim_legislaturas",
+          "nodeLineageTag": "860e4569-f92c-4ebd-981f-92b9ce8327bb",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2463.2886925710536,
+            "y": 874.39964000282316
+          },
+          "nodeIndex": "dim_orgaos",
+          "nodeLineageTag": "1f80bcd8-9f6d-42ee-b7fe-b37fcea5c744",
+          "size": {
+            "height": 248,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1410.988870762134,
+            "y": 538.87541441497069
+          },
+          "nodeIndex": "dim_partidos",
+          "nodeLineageTag": "765061cb-c8f4-407d-b6e5-96c3a162db37",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 50,
+            "y": 314.24344212797814
+          },
+          "nodeIndex": "dim_profissoes",
+          "nodeLineageTag": "7184d948-d147-408c-926e-9e5185a946df",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2978.048838641148,
+            "y": 307.49813355249125
+          },
+          "nodeIndex": "dim_proposicoes",
+          "nodeLineageTag": "773e7384-c9b8-41ee-942f-f47fdd78e53d",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 621.79123846360869,
+            "y": 246.05516638942026
+          },
+          "nodeIndex": "dim_tipos_despesa",
+          "nodeLineageTag": "f84900fa-c1da-4c86-80b0-50d6a7b52977",
+          "size": {
+            "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 3116.0867740629874,
+            "y": 660.84495831603567
+          },
+          "nodeIndex": "dim_tipos_evento",
+          "nodeLineageTag": "52d8536c-730b-4173-9b15-4e3566212ca9",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2111.1883074858374,
+            "y": 13.229590011836535
+          },
+          "nodeIndex": "dim_ufs",
+          "nodeLineageTag": "82b93d86-d1f0-4fe8-ac4c-7ced6a97eb88",
+          "size": {
+            "height": 176,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1124.0588941946503,
+            "y": 803.43815313168079
+          },
+          "nodeIndex": "fact_cargos_legislatura",
+          "nodeLineageTag": "ec465bb5-cb60-49ea-b076-d7d63274515b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1358.6927311660884,
+            "y": -50
+          },
+          "nodeIndex": "fact_despesas",
+          "nodeLineageTag": "69e2262b-40e5-44e4-b697-363c3cedea59",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2767.5015042716277,
+            "y": 874.75620608746908
+          },
+          "nodeIndex": "fact_eventos",
+          "nodeLineageTag": "40c669e9-6a34-4f45-89bf-995e3dedf0fd",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 765.0010781958473,
+            "y": 803.44635571962272
+          },
+          "nodeIndex": "fact_membros_frentes",
+          "nodeLineageTag": "89078cf6-9938-4865-8183-bf026749f322",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1344.4146473911203,
+            "y": 1246.1592826432402
+          },
+          "nodeIndex": "fact_membros_grupos",
+          "nodeLineageTag": "dfa2971f-759d-470d-9b64-6de63fc70b7c",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1537.4963469674274,
+            "y": 892.52182094852265
+          },
+          "nodeIndex": "fact_membros_orgaos",
+          "nodeLineageTag": "3c141242-7821-4073-bc77-a29894846c0a",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2691.0001907791907,
+            "y": 520.97049750563792
+          },
+          "nodeIndex": "fact_proposicoes",
+          "nodeLineageTag": "5dd7bfe1-a2af-4bb0-898e-e3376a10ad3b",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2398.4154381286221,
+            "y": 206.96653979116036
+          },
+          "nodeIndex": "fact_votacoes",
+          "nodeLineageTag": "fa5b00ad-85fb-4f11-b1ae-be78cc338e55",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 1645.6135782019896,
+            "y": 185.16184667635889
+          },
+          "nodeIndex": "fact_votos",
+          "nodeLineageTag": "ee1a3fcc-7279-4412-affd-fd11e82651ad",
+          "size": {
+            "height": 300,
+            "width": 234
+          },
+          "zIndex": 0
+        }
+      ],
+      "name": "Todas as tabelas",
+      "zoomValue": 70.955543900968848,
+      "pinKeyFieldsToTop": false,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "Todas as tabelas",
+  "defaultDiagram": "Todas as tabelas"
+}

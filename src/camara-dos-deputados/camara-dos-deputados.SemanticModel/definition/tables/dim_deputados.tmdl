@@ -1,0 +1,87 @@
+table dim_deputados
+	lineageTag: 7fb350d5-bf0d-4423-95d3-481b1cf08797
+
+	column sk_deputado
+		dataType: string
+		lineageTag: c79fe8d4-cc69-4bdd-a829-d90770ab0936
+		summarizeBy: none
+		sourceColumn: sk_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_deputado
+		dataType: int64
+		formatString: 0
+		lineageTag: 83ecf52c-0d1d-4dea-9470-30b8d7fba620
+		summarizeBy: sum
+		sourceColumn: id_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome_parlamentar
+		dataType: string
+		lineageTag: cd01f739-3d24-4b00-9ec6-45438e109b44
+		summarizeBy: none
+		sourceColumn: nome_parlamentar
+
+		annotation SummarizationSetBy = Automatic
+
+	column sexo
+		dataType: string
+		lineageTag: fba74f28-a824-4368-a3b5-c65475d92b7e
+		summarizeBy: none
+		sourceColumn: sexo
+
+		annotation SummarizationSetBy = Automatic
+
+	column escolaridade
+		dataType: string
+		lineageTag: 0bf4aa4b-ad3f-4100-a4aa-599e6b74d53b
+		summarizeBy: none
+		sourceColumn: escolaridade
+
+		annotation SummarizationSetBy = Automatic
+
+	column faixa_etaria
+		dataType: string
+		lineageTag: b58c4371-bacd-45cc-b39c-ba31526f80f4
+		summarizeBy: none
+		sourceColumn: faixa_etaria
+
+		annotation SummarizationSetBy = Automatic
+
+	column situacao_atual
+		dataType: string
+		lineageTag: dfdd8492-7537-40a1-ba9c-10c7834a07d7
+		summarizeBy: none
+		sourceColumn: situacao_atual
+
+		annotation SummarizationSetBy = Automatic
+
+	column url_foto
+		dataType: string
+		lineageTag: e548e77d-8bf6-4b80-97a6-78c586fd56b1
+		summarizeBy: none
+		sourceColumn: url_foto
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: e0cac382-bd63-4938-bbd3-7f3b7695c2d5
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_deputados = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_deputados", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

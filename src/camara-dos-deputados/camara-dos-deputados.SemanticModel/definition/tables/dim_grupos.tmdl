@@ -1,0 +1,88 @@
+table dim_grupos
+	lineageTag: 3d35ef74-2a26-460b-80c4-f0b5a752b279
+
+	column sk_grupo
+		dataType: string
+		lineageTag: 35c61c61-be10-41ec-9bad-17c6678d968e
+		summarizeBy: none
+		sourceColumn: sk_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_grupo
+		dataType: int64
+		formatString: 0
+		lineageTag: a7360b18-9120-4b8f-a15f-c1ba1bd3df5e
+		summarizeBy: none
+		sourceColumn: id_grupo
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: 3877c60c-319d-439d-a67c-c1688fe6eb51
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column pais_bloco
+		dataType: string
+		lineageTag: c9e9bcef-9267-47d5-b039-3b1c0f1d8eb0
+		summarizeBy: none
+		sourceColumn: pais_bloco
+
+		annotation SummarizationSetBy = Automatic
+
+	column regiao
+		dataType: string
+		lineageTag: 7f2f69a6-e3eb-4ece-ad68-4da150742164
+		summarizeBy: none
+		sourceColumn: regiao
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo
+		dataType: string
+		lineageTag: 4a90eeb9-b39a-48d6-953f-5c758449731f
+		summarizeBy: none
+		sourceColumn: tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column decada_criacao
+		dataType: string
+		lineageTag: af983a62-c8e5-4d91-a728-37a8b86021e1
+		summarizeBy: none
+		sourceColumn: decada_criacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column ativo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 00d76dc7-454e-4736-b476-be7cda8197a0
+		summarizeBy: none
+		sourceColumn: ativo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: fd456256-6193-4917-a624-58893b3a1743
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_grupos = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_grupos", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

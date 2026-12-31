@@ -1,0 +1,56 @@
+table dim_tipos_despesa
+	lineageTag: f84900fa-c1da-4c86-80b0-50d6a7b52977
+
+	column sk_tipo_despesa
+		dataType: string
+		lineageTag: 3f18792f-9e28-4a4e-9afc-7541a2733698
+		summarizeBy: none
+		sourceColumn: sk_tipo_despesa
+
+		annotation SummarizationSetBy = Automatic
+
+	column cod_sub_cota
+		dataType: int64
+		formatString: 0
+		lineageTag: e07bf630-b1c0-434e-8e7e-890cf7903599
+		summarizeBy: none
+		sourceColumn: cod_sub_cota
+
+		annotation SummarizationSetBy = Automatic
+
+	column descricao
+		dataType: string
+		lineageTag: 6f0a0afc-a6b6-4b44-b267-077298a6832b
+		summarizeBy: none
+		sourceColumn: descricao
+
+		annotation SummarizationSetBy = Automatic
+
+	column passagem_aerea
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 38669501-90c8-4d8a-99ac-1c278b090516
+		summarizeBy: none
+		sourceColumn: passagem_aerea
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 0a842b7a-0d12-4280-b076-42c8e10ed63d
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_tipos_despesa = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_tipos_despesa", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

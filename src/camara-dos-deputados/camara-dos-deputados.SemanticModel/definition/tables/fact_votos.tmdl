@@ -1,0 +1,170 @@
+table fact_votos
+	lineageTag: ee1a3fcc-7279-4412-affd-fd11e82651ad
+
+	column sk_voto
+		dataType: string
+		lineageTag: e9697f3e-a429-4ab3-9dba-2bc735dff6c7
+		summarizeBy: none
+		sourceColumn: sk_voto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_votacao
+		dataType: string
+		lineageTag: 876489b9-84a5-49df-bc4f-ecb6d69b1f9c
+		summarizeBy: none
+		sourceColumn: sk_votacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_votacao
+		dataType: string
+		lineageTag: 8389efb8-0d15-45ed-b289-23fd7a36acf4
+		summarizeBy: none
+		sourceColumn: id_votacao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_data
+		dataType: string
+		lineageTag: 5874bc33-f2ce-4336-ab28-24bce0a94f2d
+		summarizeBy: none
+		sourceColumn: sk_data
+
+		annotation SummarizationSetBy = Automatic
+
+	column data
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 51a64cb8-7ce5-4d58-8c92-fbfdfcfe2040
+		summarizeBy: none
+		sourceColumn: data
+
+		variation Variação
+			isDefault
+			relationship: f2e8a8c3-273e-4980-80e1-571340157aae
+			defaultHierarchy: LocalDateTable_d8234239-5042-428e-9a46-a5ffda115386.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sk_deputado
+		dataType: string
+		lineageTag: 7dd9fe89-8e3e-467f-967f-480b18d83d6b
+		summarizeBy: none
+		sourceColumn: sk_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_deputado
+		dataType: int64
+		formatString: 0
+		lineageTag: 6b9291da-5745-4228-a36a-e4bb40ebd4ee
+		summarizeBy: sum
+		sourceColumn: id_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_partido
+		dataType: string
+		lineageTag: dd217f75-3829-4e5b-94d8-ce522ffdd8c5
+		summarizeBy: none
+		sourceColumn: sk_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_partido
+		dataType: int64
+		formatString: 0
+		lineageTag: b966dfdb-ca5b-418d-81b8-a0495ef43ca6
+		summarizeBy: sum
+		sourceColumn: id_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_partido
+		dataType: string
+		lineageTag: 37784ab8-5172-4d89-b5f5-3e803d4c796e
+		summarizeBy: none
+		sourceColumn: sigla_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_uf
+		dataType: string
+		lineageTag: da7f9027-22d5-47eb-aeb4-6498c313f8a6
+		summarizeBy: none
+		sourceColumn: sk_uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_uf
+		dataType: string
+		lineageTag: 9d0f573d-9f23-4884-aea1-f6e243068538
+		summarizeBy: none
+		sourceColumn: sigla_uf
+
+		annotation SummarizationSetBy = Automatic
+
+	column voto
+		dataType: string
+		lineageTag: daccf3fc-8414-4dc0-b68f-74b557eecb3e
+		summarizeBy: none
+		sourceColumn: voto
+
+		annotation SummarizationSetBy = Automatic
+
+	column orientacao_partido
+		dataType: string
+		lineageTag: 296bdf2a-b37f-4127-930c-f7b63796e459
+		summarizeBy: none
+		sourceColumn: orientacao_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column orientacao_governo
+		dataType: string
+		lineageTag: f15016b1-e38b-4bc2-8b15-8485ec828b59
+		summarizeBy: none
+		sourceColumn: orientacao_governo
+
+		annotation SummarizationSetBy = Automatic
+
+	column seguiu_partido
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: a069c8f2-5f0f-4621-9010-b4023c0905b6
+		summarizeBy: none
+		sourceColumn: seguiu_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column seguiu_governo
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 3260100d-c58f-4fd9-b2bc-49d0c8be0745
+		summarizeBy: none
+		sourceColumn: seguiu_governo
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 554e4239-6626-49a5-9160-618ac5e9a087
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_votos = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_votos", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

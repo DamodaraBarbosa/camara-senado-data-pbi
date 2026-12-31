@@ -1,0 +1,72 @@
+table dim_orgaos
+	lineageTag: 1f80bcd8-9f6d-42ee-b7fe-b37fcea5c744
+
+	column sk_orgao
+		dataType: string
+		lineageTag: 26b2cd24-6b30-459a-a814-4cc96f826c05
+		summarizeBy: none
+		sourceColumn: sk_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_orgao
+		dataType: int64
+		formatString: 0
+		lineageTag: 90b8be28-bd06-43c0-88c8-369f373717d0
+		summarizeBy: sum
+		sourceColumn: id_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla
+		dataType: string
+		lineageTag: fb25023b-5ea2-433d-b6e3-eca1c150df89
+		summarizeBy: none
+		sourceColumn: sigla
+
+		annotation SummarizationSetBy = Automatic
+
+	column nome
+		dataType: string
+		lineageTag: dbe7b119-8b86-4578-8828-7157c81b10f7
+		summarizeBy: none
+		sourceColumn: nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column tipo_orgao
+		dataType: string
+		lineageTag: ed5ab21d-1fa4-4256-a1f2-7c40b87ac40b
+		summarizeBy: none
+		sourceColumn: tipo_orgao
+
+		annotation SummarizationSetBy = Automatic
+
+	column comissao_mp
+		dataType: boolean
+		formatString: """TRUE"";""TRUE"";""FALSE"""
+		lineageTag: 86a00ef5-7591-43e7-bd42-e4b972124d81
+		summarizeBy: none
+		sourceColumn: comissao_mp
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 876e9a49-df76-4625-8fbe-ca93bebd850e
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition dim_orgaos = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_orgaos", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+

@@ -1,0 +1,177 @@
+table fact_cargos_legislatura
+	lineageTag: ec465bb5-cb60-49ea-b076-d7d63274515b
+
+	column sk_cargo_legislatura
+		dataType: string
+		lineageTag: c0a86e34-1e2c-4b65-89df-728b4baf0d0c
+		summarizeBy: none
+		sourceColumn: sk_cargo_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_deputado
+		dataType: string
+		lineageTag: 4d7a40c6-d350-4c6c-90fd-cf68f413ef8f
+		summarizeBy: none
+		sourceColumn: sk_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_deputado
+		dataType: int64
+		formatString: 0
+		lineageTag: ca240759-8e35-4352-8564-4f80fe506eb2
+		summarizeBy: sum
+		sourceColumn: id_deputado
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_legislatura
+		dataType: string
+		lineageTag: e73217e4-9b15-4191-b290-13b8fa0fd7a4
+		summarizeBy: none
+		sourceColumn: sk_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_legislatura
+		dataType: int64
+		formatString: 0
+		lineageTag: 48c17fb3-ca2f-44e4-9049-f311ff02f565
+		summarizeBy: sum
+		sourceColumn: id_legislatura
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_cargo
+		dataType: string
+		lineageTag: 78ad9871-572d-4bea-a764-4a95d02b7f6c
+		summarizeBy: none
+		sourceColumn: sk_cargo
+
+		annotation SummarizationSetBy = Automatic
+
+	column titulo
+		dataType: string
+		lineageTag: bed05f6b-178a-4611-acdc-1e7a5c8fc07f
+		summarizeBy: none
+		sourceColumn: titulo
+
+		annotation SummarizationSetBy = Automatic
+
+	column contexto
+		dataType: string
+		lineageTag: 3a277d9e-50dd-4e57-9ccd-f8ed8c5588b8
+		summarizeBy: none
+		sourceColumn: contexto
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_partido
+		dataType: string
+		lineageTag: 0a84e4ef-2a47-47a5-bc88-bb19a8f78f6f
+		summarizeBy: none
+		sourceColumn: sk_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column id_partido
+		dataType: int64
+		formatString: 0
+		lineageTag: 7c093fda-2f8a-4c70-8d07-dd9e35cff689
+		summarizeBy: sum
+		sourceColumn: id_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sigla_partido
+		dataType: string
+		lineageTag: b334fc67-9424-4d4a-8109-b0bab4ef83a7
+		summarizeBy: none
+		sourceColumn: sigla_partido
+
+		annotation SummarizationSetBy = Automatic
+
+	column sk_data_inicio
+		dataType: string
+		lineageTag: d4f771ff-9c58-4938-b918-2eb7d11644fe
+		summarizeBy: none
+		sourceColumn: sk_data_inicio
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_inicio
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: fc58ba16-6289-43ff-a493-18e7a859d77e
+		summarizeBy: none
+		sourceColumn: data_inicio
+
+		variation Variação
+			isDefault
+			relationship: 59413661-f96a-4a8f-aeeb-82d2137f26a3
+			defaultHierarchy: LocalDateTable_1fb989c4-993e-4b9e-80c5-07d523ddbd59.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column sk_data_fim
+		dataType: string
+		lineageTag: f05d94e5-ebba-46c6-8734-f606aa8efac4
+		summarizeBy: none
+		sourceColumn: sk_data_fim
+
+		annotation SummarizationSetBy = Automatic
+
+	column data_fim
+		dataType: dateTime
+		formatString: Long Date
+		lineageTag: 00d87f49-2c8f-4134-8415-c0df33c6d5b1
+		summarizeBy: none
+		sourceColumn: data_fim
+
+		variation Variação
+			isDefault
+			relationship: 29184047-3bf5-4c84-9482-077a809a0940
+			defaultHierarchy: LocalDateTable_19ae4241-7177-43f3-90d7-ec81d9f0929b.'Hierarquia de datas'
+
+		annotation SummarizationSetBy = Automatic
+
+		annotation UnderlyingDateTimeDataType = Date
+
+	column bancada_tipo
+		dataType: string
+		lineageTag: e466e968-6128-41df-9353-206abe4cdca6
+		summarizeBy: none
+		sourceColumn: bancada_tipo
+
+		annotation SummarizationSetBy = Automatic
+
+	column bancada_nome
+		dataType: string
+		lineageTag: 2a2ca7df-c0a0-45be-bc6b-30eed3473c95
+		summarizeBy: none
+		sourceColumn: bancada_nome
+
+		annotation SummarizationSetBy = Automatic
+
+	column ingestion_date
+		dataType: string
+		lineageTag: 774488c7-1d8b-45e4-9542-48a9e899e3af
+		summarizeBy: none
+		sourceColumn: ingestion_date
+
+		annotation SummarizationSetBy = Automatic
+
+	partition fact_cargos_legislatura = m
+		mode: import
+		source =
+				let
+				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_cargos_legislatura", Kind = "Table"]}[Data]
+				in
+				  #"Navegação 3"
+
