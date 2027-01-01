@@ -40,11 +40,6 @@ table fact_votos
 		summarizeBy: none
 		sourceColumn: data
 
-		variation Variação
-			isDefault
-			relationship: f2e8a8c3-273e-4980-80e1-571340157aae
-			defaultHierarchy: LocalDateTable_d8234239-5042-428e-9a46-a5ffda115386.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

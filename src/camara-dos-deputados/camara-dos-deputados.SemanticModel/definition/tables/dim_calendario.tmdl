@@ -16,11 +16,6 @@ table dim_calendario
 		summarizeBy: none
 		sourceColumn: data
 
-		variation Variação
-			isDefault
-			relationship: b936f466-26e2-4aff-bcf2-d25904c4c183
-			defaultHierarchy: LocalDateTable_f6d1680c-cb71-41ea-a552-b467909df19e.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

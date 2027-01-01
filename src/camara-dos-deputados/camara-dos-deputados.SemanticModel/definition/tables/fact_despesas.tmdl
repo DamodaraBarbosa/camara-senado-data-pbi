@@ -24,11 +24,6 @@ table fact_despesas
 		summarizeBy: none
 		sourceColumn: data_documento
 
-		variation Variação
-			isDefault
-			relationship: 80fdd216-7758-4592-92c7-e4571b9b3add
-			defaultHierarchy: LocalDateTable_478939dd-3b10-49dd-b484-e9ee89f21aff.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date

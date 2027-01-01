@@ -99,11 +99,6 @@ table fact_membros_orgaos
 		summarizeBy: none
 		sourceColumn: data_inicio
 
-		variation Variação
-			isDefault
-			relationship: 1543a11b-2832-4583-8b6c-07ac4d5348c0
-			defaultHierarchy: LocalDateTable_1c8409c0-4708-4ecb-ab7f-f06073016f4c.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -122,11 +117,6 @@ table fact_membros_orgaos
 		lineageTag: 8b80cdeb-bd51-4221-ab99-588863c8e16b
 		summarizeBy: none
 		sourceColumn: data_fim
-
-		variation Variação
-			isDefault
-			relationship: b09b3ee2-7bf2-409d-8435-2640e31e6865
-			defaultHierarchy: LocalDateTable_94c0e552-6699-4eb8-8d2d-7462316ac427.'Hierarquia de datas'
 
 		annotation SummarizationSetBy = Automatic
 

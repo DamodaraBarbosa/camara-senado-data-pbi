@@ -33,11 +33,6 @@ table fact_eventos
 		summarizeBy: none
 		sourceColumn: data
 
-		variation Variação
-			isDefault
-			relationship: 8161cfaf-656d-43e7-b77d-e0ff0b707d5d
-			defaultHierarchy: LocalDateTable_a915b111-b94e-436c-b127-1a03506be19d.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
