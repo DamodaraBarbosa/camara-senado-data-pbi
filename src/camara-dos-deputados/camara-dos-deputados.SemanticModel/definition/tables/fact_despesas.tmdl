@@ -212,9 +212,9 @@ table fact_despesas
 		mode: import
 		source =
 				let
-				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  Fonte = AmazonAthena.Databases(DSN, null, null),
 				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
-				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = DATABASE, Kind = "Schema"]}[Data],
 				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_despesas", Kind = "Table"]}[Data]
 				in
 				  #"Navegação 3"

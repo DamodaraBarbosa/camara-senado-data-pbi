@@ -9,7 +9,7 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 1
 
-annotation PBI_QueryOrder = ["bridge_deputados_profissoes","dim_calendario","dim_cargos","dim_deputados","dim_frentes","dim_grupos","dim_horarios","dim_legislaturas","dim_orgaos","dim_partidos","dim_profissoes","dim_proposicoes","dim_tipos_despesa","dim_tipos_evento","dim_ufs","fact_cargos_legislatura","fact_despesas","fact_eventos","fact_membros_frentes","fact_membros_grupos","fact_membros_orgaos","fact_proposicoes","fact_votacoes","fact_votos"]
+annotation PBI_QueryOrder = ["DSN","DATABASE","bridge_deputados_profissoes","dim_calendario","dim_cargos","dim_deputados","dim_frentes","dim_grupos","dim_horarios","dim_legislaturas","dim_orgaos","dim_partidos","dim_profissoes","dim_proposicoes","dim_tipos_despesa","dim_tipos_evento","dim_ufs","fact_cargos_legislatura","fact_despesas","fact_eventos","fact_membros_frentes","fact_membros_grupos","fact_membros_orgaos","fact_proposicoes","fact_votacoes","fact_votos"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
