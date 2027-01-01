@@ -2,3 +2,6 @@
 # and, under src/, checked out with CRLF on any system.
 * text=auto
 src/** text=auto eol=crlf
+
+# Shell scripts run on Linux and need LF.
+pbi text eol=lf

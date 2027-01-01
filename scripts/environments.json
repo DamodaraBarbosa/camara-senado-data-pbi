@@ -1,0 +1,17 @@
+{
+  "data_sources": {
+    "dev": {
+      "DSN": "athena-camara-dev",
+      "DATABASE": "dataplatform-camara-dev-db-marts"
+    },
+    "prod": {
+      "DSN": "athena-camara-prod",
+      "DATABASE": "dataplatform-camara-prod-db-marts"
+    }
+  },
+  "environments": {
+    "develop": { "workspace": "Development", "data": "dev" },
+    "homologation": { "workspace": "Homologation", "data": "dev" },
+    "production": { "workspace": "Production", "data": "prod" }
+  }
+}
