@@ -7,24 +7,20 @@ model Model
 		legacyRedirects
 		returnErrorValuesAsNull
 
-annotation __PBI_TimeIntelligenceEnabled = 1
+annotation __PBI_TimeIntelligenceEnabled = 0
 
-annotation PBI_QueryOrder = ["bridge_deputados_profissoes","dim_calendario","dim_cargos","dim_deputados","dim_frentes","dim_grupos","dim_horarios","dim_legislaturas","dim_orgaos","dim_partidos","dim_profissoes","dim_proposicoes","dim_tipos_despesa","dim_tipos_evento","dim_ufs","fact_cargos_legislatura","fact_despesas","fact_eventos","fact_membros_frentes","fact_membros_grupos","fact_membros_orgaos","fact_proposicoes","fact_votacoes","fact_votos"]
+annotation PBI_QueryOrder = ["DSN","DATABASE","bridge_deputados_profissoes","dim_calendario","dim_cargos","dim_deputados","dim_frentes","dim_grupos","dim_horarios","dim_legislaturas","dim_orgaos","dim_partidos","dim_profissoes","dim_proposicoes","dim_tipos_despesa","dim_tipos_evento","dim_ufs","fact_cargos_legislatura","fact_despesas","fact_eventos","fact_membros_frentes","fact_membros_grupos","fact_membros_orgaos","fact_proposicoes","fact_votacoes","fact_votos"]
 
 annotation PBI_ProTooling = ["DevMode"]
 
 ref table bridge_deputados_profissoes
 ref table dim_calendario
-ref table DateTableTemplate_0441b2c6-c266-456f-8abe-f84450212aa9
-ref table LocalDateTable_f6d1680c-cb71-41ea-a552-b467909df19e
 ref table dim_cargos
 ref table dim_deputados
 ref table dim_frentes
 ref table dim_grupos
 ref table dim_horarios
 ref table dim_legislaturas
-ref table LocalDateTable_f925c000-0f32-474d-9da8-6d4cba6b155b
-ref table LocalDateTable_474c7852-50e0-470f-a167-f9b291e6153d
 ref table dim_orgaos
 ref table dim_partidos
 ref table dim_profissoes
@@ -33,25 +29,14 @@ ref table dim_tipos_despesa
 ref table dim_tipos_evento
 ref table dim_ufs
 ref table fact_cargos_legislatura
-ref table LocalDateTable_1fb989c4-993e-4b9e-80c5-07d523ddbd59
-ref table LocalDateTable_19ae4241-7177-43f3-90d7-ec81d9f0929b
 ref table fact_despesas
-ref table LocalDateTable_478939dd-3b10-49dd-b484-e9ee89f21aff
 ref table fact_eventos
-ref table LocalDateTable_a915b111-b94e-436c-b127-1a03506be19d
 ref table fact_membros_frentes
 ref table fact_membros_grupos
-ref table LocalDateTable_255cde83-e257-4bfc-bb10-23cebfb378f4
-ref table LocalDateTable_1ddd7da5-0fcd-4c3f-ac2b-24f8ee348359
 ref table fact_membros_orgaos
-ref table LocalDateTable_1c8409c0-4708-4ecb-ab7f-f06073016f4c
-ref table LocalDateTable_94c0e552-6699-4eb8-8d2d-7462316ac427
 ref table fact_proposicoes
-ref table LocalDateTable_271d9fb5-d5ca-41e2-87e4-ac1f962b909b
 ref table fact_votacoes
-ref table LocalDateTable_5dd61505-d6ad-471c-b44e-ac14bfab0334
 ref table fact_votos
-ref table LocalDateTable_d8234239-5042-428e-9a46-a5ffda115386
 
 ref cultureInfo pt-BR
 

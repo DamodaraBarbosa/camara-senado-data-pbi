@@ -1,0 +1,10 @@
+expression DSN = "athena-camara-prod" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3938890b-954c-4a45-8d84-7059ef8fa2f0
+
+	annotation PBI_ResultType = Text
+
+expression DATABASE = "dataplatform-camara-prod-db-marts" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: e4f95901-6c5a-4195-b85b-3f86db032769
+
+	annotation PBI_ResultType = Text
+

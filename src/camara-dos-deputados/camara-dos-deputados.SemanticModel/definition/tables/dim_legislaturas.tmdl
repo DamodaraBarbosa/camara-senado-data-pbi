@@ -25,11 +25,6 @@ table dim_legislaturas
 		summarizeBy: none
 		sourceColumn: data_inicio
 
-		variation Variação
-			isDefault
-			relationship: 2ce06621-93fb-4c6b-8516-1fbea2da8b23
-			defaultHierarchy: LocalDateTable_f925c000-0f32-474d-9da8-6d4cba6b155b.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -40,11 +35,6 @@ table dim_legislaturas
 		lineageTag: f4c9e1f3-911e-4447-8ac7-acd54a219f81
 		summarizeBy: none
 		sourceColumn: data_fim
-
-		variation Variação
-			isDefault
-			relationship: d7f1f7fb-da31-41cc-ae7a-54bf10b957ae
-			defaultHierarchy: LocalDateTable_474c7852-50e0-470f-a167-f9b291e6153d.'Hierarquia de datas'
 
 		annotation SummarizationSetBy = Automatic
 
@@ -62,9 +52,9 @@ table dim_legislaturas
 		mode: import
 		source =
 				let
-				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  Fonte = AmazonAthena.Databases(DSN, null, null),
 				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
-				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = DATABASE, Kind = "Schema"]}[Data],
 				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_legislaturas", Kind = "Table"]}[Data]
 				in
 				  #"Navegação 3"

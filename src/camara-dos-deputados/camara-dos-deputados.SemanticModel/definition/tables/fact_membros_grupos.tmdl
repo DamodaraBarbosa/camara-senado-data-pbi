@@ -116,11 +116,6 @@ table fact_membros_grupos
 		summarizeBy: none
 		sourceColumn: data_inicio
 
-		variation Variação
-			isDefault
-			relationship: f61eaa6c-7b29-4155-a851-95025b81e722
-			defaultHierarchy: LocalDateTable_255cde83-e257-4bfc-bb10-23cebfb378f4.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -140,11 +135,6 @@ table fact_membros_grupos
 		summarizeBy: none
 		sourceColumn: data_fim
 
-		variation Variação
-			isDefault
-			relationship: bb138cf4-e227-45ab-8e1f-d9a6d87139f6
-			defaultHierarchy: LocalDateTable_1ddd7da5-0fcd-4c3f-ac2b-24f8ee348359.'Hierarquia de datas'
-
 		annotation SummarizationSetBy = Automatic
 
 		annotation UnderlyingDateTimeDataType = Date
@@ -161,9 +151,9 @@ table fact_membros_grupos
 		mode: import
 		source =
 				let
-				  Fonte = AmazonAthena.Databases("athena-camara-prod", null, null),
+				  Fonte = AmazonAthena.Databases(DSN, null, null),
 				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
-				  #"Navegação 2" = #"Navegação 1"{[Name = "dataplatform-camara-prod-db-marts", Kind = "Schema"]}[Data],
+				  #"Navegação 2" = #"Navegação 1"{[Name = DATABASE, Kind = "Schema"]}[Data],
 				  #"Navegação 3" = #"Navegação 2"{[Name = "fact_membros_grupos", Kind = "Table"]}[Data]
 				in
 				  #"Navegação 3"
