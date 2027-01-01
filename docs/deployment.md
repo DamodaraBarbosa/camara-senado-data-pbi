@@ -77,4 +77,3 @@ over Redshift external tables without a gateway has not been tested.
 - [ ] Create the `homologation` branch.
 - [ ] Delete the `teste-odbc` model from `Development`.
 - [ ] Confirm that the local service principal has no access to `Production`.
-- [ ] Commit, marking `pbi` as executable (`git update-index --chmod=+x pbi`).
