@@ -37,7 +37,7 @@ table dim_horarios
 		mode: import
 		source =
 				let
-				  Fonte = AmazonAthena.Databases(DSN, null, null),
+				  Fonte = Odbc.DataSource("dsn=" & DSN, [HierarchicalNavigation = true]),
 				  #"Navegação 1" = Fonte{[Name = "AwsDataCatalog", Kind = "Database"]}[Data],
 				  #"Navegação 2" = #"Navegação 1"{[Name = DATABASE, Kind = "Schema"]}[Data],
 				  #"Navegação 3" = #"Navegação 2"{[Name = "dim_horarios", Kind = "Table"]}[Data]
